@@ -1,0 +1,496 @@
+.scheme-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scheme-page > .card + .card {
+  margin-top: 0;
+}
+
+/* ---------- 色带 ---------- */
+
+.scheme-strip {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.scheme-strip-color {
+  flex: 1;
+  min-width: 0;
+  min-height: 112px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.scheme-strip-color:hover {
+  filter: brightness(1.04);
+}
+
+.scheme-strip-color:focus-visible {
+  outline: 2px solid var(--accent, #FF6B35);
+  outline-offset: -2px;
+}
+
+.scheme-swatches {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.scheme-swatch {
+  flex: 1;
+  min-width: 0;
+  min-height: 72px;
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.scheme-swatch-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.scheme-swatch-role {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.24);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scheme-lock {
+  border: 0;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.24);
+  color: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.scheme-lock:hover {
+  background: rgba(0, 0, 0, 0.38);
+}
+
+.scheme-lock.is-locked {
+  background: rgba(255, 255, 255, 0.92);
+  color: #111111;
+}
+
+.scheme-swatch-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.scheme-strip-color .scheme-swatch-bottom strong {
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scheme-swatch-bottom .hex {
+  font-family: var(--mono);
+  font-size: 10px;
+  opacity: 0.86;
+}
+
+/* ---------- 参数、生成结果与微调（常展开卡片） ---------- */
+
+.scheme-generator.is-expanded,
+.scheme-tune.is-expanded,
+.scheme-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.scheme-generator .card-head,
+.scheme-tune .card-head,
+.scheme-results .card-head {
+  align-items: flex-start;
+}
+
+.scheme-tune-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.scheme-tune-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.scheme-tune-row .field-label {
+  margin: 0;
+  min-width: 56px;
+}
+
+.scheme-tune-row .segmented button {
+  min-width: 34px;
+}
+
+/* ---------- 微调预览 ---------- */
+
+.scheme-tune-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+
+.scheme-tune-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scheme-tune-preview-head strong {
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.scheme-tune-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scheme-tune-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scheme-tune-caption {
+  min-width: 30px;
+  margin: 0;
+}
+
+.scheme-tune-line .scheme-swatches {
+  flex: 1;
+  min-width: 0;
+}
+
+.scheme-tune-swatch {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: flex-end;
+  padding: 6px 7px;
+}
+
+.scheme-tune-swatch .hex {
+  font-family: var(--mono);
+  font-size: 10px;
+  opacity: 0.9;
+}
+
+.scheme-tune-diff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scheme-tune-diff li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scheme-tune-diff-role {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.scheme-tune-diff-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+.scheme-tune-arrow {
+  color: var(--muted);
+}
+
+.scheme-tune-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scheme-tune-preview .tiny {
+  margin: 0;
+}
+
+/* ---------- 起步卡 ---------- */
+
+.scheme-starts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.scheme-start-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 136px;
+  padding: 16px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  transition: border-color 0.15s, transform 0.12s;
+}
+
+.scheme-start-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.scheme-start-card strong {
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.scheme-start-card .card-sub {
+  margin: 0;
+}
+
+.scheme-start-action {
+  margin-top: auto;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ---------- 生成表单 ---------- */
+
+.scheme-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.scheme-form > .btn {
+  align-self: end;
+  min-height: 36px;
+}
+
+.scheme-color-input {
+  width: 42px;
+  min-height: 36px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  cursor: pointer;
+}
+
+.scheme-switch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  font-size: 11.5px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.scheme-switch input {
+  accent-color: var(--accent);
+}
+
+
+/* ---------- 候选 ---------- */
+
+.scheme-candidates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.scheme-candidate {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.scheme-candidate-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.scheme-candidate-head .card-sub {
+  margin: 3px 0 0;
+}
+
+.scheme-candidate-name {
+  font-size: 12.5px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.scheme-candidate-foot {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scheme-candidate-foot .segmented button {
+  padding: 0 7px;
+}
+
+/* ---------- 体检折叠区 ---------- */
+
+.scheme-check {
+  padding: 0;
+  overflow: hidden;
+}
+
+.scheme-check-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.scheme-check-summary::-webkit-details-marker {
+  display: none;
+}
+
+.scheme-check[open] > .scheme-check-summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.scheme-check-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.scheme-check-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px;
+}
+
+/* ---------- 常展开形态（抽屉内使用） ---------- */
+
+.scheme-preview.is-expanded,
+.scheme-check.is-expanded {
+  padding: 16px 18px;
+  overflow: visible;
+}
+
+.scheme-preview.is-expanded > :first-child,
+.scheme-check.is-expanded > :first-child {
+  margin-top: 0;
+}
+
+.scheme-check.is-expanded > .scheme-check-body {
+  padding: 0;
+}
+
+/* ---------- 导出抽屉 ---------- */
+
+.scheme-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(0, 0, 0, 0.52);
+}
+
+.scheme-drawer {
+  width: min(380px, 94vw);
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  box-shadow: -18px 0 48px rgba(0, 0, 0, 0.3);
+}
+
+.scheme-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.scheme-drawer .tiny {
+  margin: 0;
+}
+
+.scheme-export-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.scheme-export-grid .btn {
+  min-height: 40px;
+  padding: 0 6px;
+  font-size: 11.5px;
+}
+
+@media (max-width: 1180px) {
+  .scheme-candidates,
+  .scheme-starts {
+    grid-template-columns: 1fr;
+  }
+}

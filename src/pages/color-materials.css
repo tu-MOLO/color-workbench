@@ -1,0 +1,18 @@
+/* 色彩素材容器：三个子页共用顶部切换条。 */
+
+.color-materials { padding-bottom: 8px; }
+
+.color-materials .materials-tabs {
+  margin-bottom: 16px;
+}
+
+.color-materials .materials-tabs button {
+  min-height: 30px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .color-materials .materials-tabs { display: flex; width: 100%; }
+  .color-materials .materials-tabs button { flex: 1 1 auto; justify-content: center; padding: 0 6px; }
+}
